@@ -1,0 +1,13 @@
+{
+  "domain": "gmail_reader",
+  "name": "Gmail Reader",
+  "codeowners": ["@marionebl"],
+  "config_flow": true,
+  "dependencies": ["application_credentials"],
+  "documentation": "https://github.com/marionebl/ha-gmail-reader",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/marionebl/ha-gmail-reader/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

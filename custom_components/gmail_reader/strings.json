@@ -1,0 +1,67 @@
+{
+  "application_credentials": {
+    "description": "Follow the [instructions]({more_info_url}) to configure the Cloud Console:\n\n1. Go to the [OAuth consent screen]({oauth_consent_url}) and add the scope `gmail.readonly`, then add the Google accounts as test users\n1. Go to [Credentials]({oauth_creds_url}) and select **Create Credentials**.\n1. From the dropdown list select **OAuth client ID**.\n1. Select **Web application** for the Application Type.\n1. Add `https://my.home-assistant.io/redirect/oauth` as an authorized redirect URI.\n\nEnter the resulting client ID and client secret below."
+  },
+  "config": {
+    "step": {
+      "pick_implementation": {
+        "title": "[%key:common::config_flow::title::oauth2_pick_implementation%]"
+      },
+      "reauth_confirm": {
+        "title": "[%key:common::config_flow::title::reauth%]",
+        "description": "The Gmail Reader integration needs to re-authenticate your account."
+      }
+    },
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured_account%]",
+      "already_in_progress": "[%key:common::config_flow::abort::already_in_progress%]",
+      "oauth_error": "[%key:common::config_flow::abort::oauth2_error%]",
+      "oauth_failed": "[%key:common::config_flow::abort::oauth2_failed%]",
+      "oauth_timeout": "[%key:common::config_flow::abort::oauth2_timeout%]",
+      "oauth_unauthorized": "[%key:common::config_flow::abort::oauth2_unauthorized%]",
+      "missing_configuration": "[%key:common::config_flow::abort::oauth2_missing_configuration%]",
+      "authorize_url_timeout": "[%key:common::config_flow::abort::oauth2_authorize_url_timeout%]",
+      "no_url_available": "[%key:common::config_flow::abort::oauth2_no_url_available%]",
+      "user_rejected_authorize": "[%key:common::config_flow::abort::oauth2_user_rejected_authorize%]",
+      "reauth_successful": "[%key:common::config_flow::abort::reauth_successful%]",
+      "wrong_account": "Wrong account: please authenticate with {email}.",
+      "cannot_connect": "Could not read the Gmail profile."
+    },
+    "create_entry": {
+      "default": "[%key:common::config_flow::create_entry::authenticated%]"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Gmail Reader options",
+        "data": {
+          "query": "Gmail search query",
+          "poll_minutes": "Poll interval (minutes, at least 5)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_mail": { "name": "Last mail" },
+      "matched_today": { "name": "Matched mails today" }
+    }
+  },
+  "services": {
+    "get_message": {
+      "name": "Get message",
+      "description": "Returns subject, sender, snippet and the plain text body (up to 4000 characters) of a message.",
+      "fields": {
+        "entry_id": {
+          "name": "Account",
+          "description": "The Gmail Reader config entry."
+        },
+        "message_id": {
+          "name": "Message ID",
+          "description": "The Gmail message id, as given in the gmail_reader_message event."
+        }
+      }
+    }
+  }
+}

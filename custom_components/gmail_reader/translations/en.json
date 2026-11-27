@@ -1,0 +1,71 @@
+{
+  "application_credentials": {
+    "description": "Follow the [instructions]({more_info_url}) to configure the Cloud Console:\n\n1. Go to the [OAuth consent screen]({oauth_consent_url}) and add the scope `gmail.readonly`, then add the Google accounts as test users\n1. Go to [Credentials]({oauth_creds_url}) and select **Create Credentials**.\n1. From the dropdown list select **OAuth client ID**.\n1. Select **Web application** for the Application Type.\n1. Add `https://my.home-assistant.io/redirect/oauth` as an authorized redirect URI.\n\nEnter the resulting client ID and client secret below."
+  },
+  "config": {
+    "step": {
+      "pick_implementation": {
+        "title": "Pick authentication method"
+      },
+      "reauth_confirm": {
+        "title": "Reauthenticate integration",
+        "description": "The Gmail Reader integration needs to re-authenticate your account."
+      }
+    },
+    "abort": {
+      "already_configured": "Account is already configured",
+      "already_in_progress": "Configuration flow is already in progress",
+      "oauth_error": "Received invalid token data.",
+      "oauth_failed": "Authentication failed.",
+      "oauth_timeout": "Timeout resolving OAuth token.",
+      "oauth_unauthorized": "OAuth authorization error while obtaining a token.",
+      "missing_configuration": "The component is not configured. Please follow the documentation.",
+      "authorize_url_timeout": "Timeout generating authorize URL.",
+      "no_url_available": "No URL available. For information about this error, [check the help section]({docs_url}).",
+      "user_rejected_authorize": "Account linking rejected: {error}",
+      "reauth_successful": "Re-authentication was successful",
+      "wrong_account": "Wrong account: please authenticate with {email}.",
+      "cannot_connect": "Could not read the Gmail profile."
+    },
+    "create_entry": {
+      "default": "Successfully authenticated"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Gmail Reader options",
+        "data": {
+          "query": "Gmail search query",
+          "poll_minutes": "Poll interval (minutes, at least 5)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_mail": {
+        "name": "Last mail"
+      },
+      "matched_today": {
+        "name": "Matched mails today"
+      }
+    }
+  },
+  "services": {
+    "get_message": {
+      "name": "Get message",
+      "description": "Returns subject, sender, snippet and the plain text body (up to 4000 characters) of a message.",
+      "fields": {
+        "entry_id": {
+          "name": "Account",
+          "description": "The Gmail Reader config entry."
+        },
+        "message_id": {
+          "name": "Message ID",
+          "description": "The Gmail message id, as given in the gmail_reader_message event."
+        }
+      }
+    }
+  }
+}

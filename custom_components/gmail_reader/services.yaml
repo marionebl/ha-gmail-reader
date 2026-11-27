@@ -1,0 +1,13 @@
+get_message:
+  fields:
+    entry_id:
+      required: true
+      example: "0123456789abcdef"
+      selector:
+        config_entry:
+          integration: gmail_reader
+    message_id:
+      required: true
+      example: "18c1f2a3b4d5e6f7"
+      selector:
+        text:
