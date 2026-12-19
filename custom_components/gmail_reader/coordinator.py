@@ -35,6 +35,7 @@ from .const import (
     MIN_POLL_MINUTES,
     STORAGE_VERSION,
 )
+from .html_text import html_to_text
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -70,6 +71,18 @@ def _find_plain_text(part: dict[str, Any]) -> str | None:
             return _decode(data)
     for sub in part.get("parts", []):
         if (found := _find_plain_text(sub)) is not None:
+            return found
+    return None
+
+
+def _find_html(part: dict[str, Any]) -> str | None:
+    """Return the first text/html body found in a payload tree."""
+    if part.get("mimeType") == "text/html":
+        data = part.get("body", {}).get("data")
+        if data:
+            return _decode(data)
+    for sub in part.get("parts", []):
+        if (found := _find_html(sub)) is not None:
             return found
     return None
 
@@ -148,14 +161,21 @@ class GmailReaderCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         }
 
     async def async_get_message_body(self, message_id: str) -> dict[str, Any]:
-        """Return subject, sender, snippet and text/plain body of a message."""
+        """Return subject, sender, snippet, body text and links of a message (HTML mails are converted)."""
         msg = await self.async_get(f"/messages/{message_id}", [("format", "full")])
-        body = _find_plain_text(msg.get("payload", {})) or ""
+        payload = msg.get("payload", {})
+        body = _find_plain_text(payload) or ""
+        html = _find_html(payload)
+        links: list[dict[str, str]] = []
+        if html:
+            html_text, links = html_to_text(html)
+            body = body or html_text
         return {
             "subject": _header(msg, "Subject"),
             "sender": _header(msg, "From"),
             "snippet": msg.get("snippet", ""),
             "body": body[:MAX_BODY_CHARS],
+            "links": links,
         }
 
     async def _async_update_data(self) -> dict[str, Any]:
